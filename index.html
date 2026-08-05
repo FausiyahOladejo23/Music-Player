@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeTunes — Music Player</title>
+  <meta name="description"
+    content="VibeTunes is a vibrant web music player with real song previews, favorites, recently played and light or dark themes." />
+  <meta name="theme-color" content="#c44569" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div id="app">
+    <header id="app-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <div class="brand-text">
+          <h1 id="app-title">VibeTunes</h1>
+          <p id="app-subtitle">Real previews, straight from Deezer</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <form id="search-form">
+          <input id="search-input" type="search" placeholder="Search pop, rock, afrobeats…" aria-label="Search music" />
+          <button id="search-btn" type="submit">Search</button>
+        </form>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark and light mode">
+          <span class="theme-icon">🌙</span>
+          <span class="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="bento">
+      <section id="player-section" class="tile tile-player">
+        <div class="cover-wrap">
+          <img id="cover-art" src="https://e-cdns-images.dzcdn.net/images/cover//500x500-000000-80-0-0.jpg"
+            alt="Album cover" />
+          <div class="cover-glow" aria-hidden="true"></div>
+        </div>
+
+        <div class="now">
+          <span class="badge"><i class="dot"></i> Now playing</span>
+          <h2 id="song-title">Loading…</h2>
+          <p id="song-artist">—</p>
+
+          <div id="progress-wrap">
+            <span id="current-time">0:00</span>
+            <div id="progress-bar">
+              <div id="progress-fill"></div>
+            </div>
+            <span id="duration">0:30</span>
+          </div>
+
+          <div id="controls">
+            <button id="prev-btn" class="ctrl" title="Previous (←)" aria-label="Previous track">⏮</button>
+            <button id="play-btn" class="ctrl ctrl-main" title="Play (Space)" aria-label="Play">▶</button>
+            <button id="pause-btn" class="ctrl ctrl-main hidden" title="Pause (Space)" aria-label="Pause">❚❚</button>
+            <button id="next-btn" class="ctrl" title="Next (→)" aria-label="Next track">⏭</button>
+          </div>
+        </div>
+
+        <audio id="audio-player"></audio>
+      </section>
+
+      <section id="top-tracks-section" class="tile tile-top section">
+        <h3 class="section-title"><span class="ico">🔥</span> Top Tracks</h3>
+        <div id="top-tracks" class="track-row"></div>
+      </section>
+
+      <section id="favorites-section" class="tile section">
+        <h3 class="section-title"><span class="ico">💖</span> Favorites</h3>
+        <div id="favorites" class="track-row">
+          <p class="empty">Tap ♡ on a track to save it here.</p>
+        </div>
+      </section>
+
+      <section id="recent-section" class="tile section">
+        <h3 class="section-title"><span class="ico">🕘</span> Recently Played</h3>
+        <div id="recently-played" class="track-row">
+          <p class="empty">Nothing played yet.</p>
+        </div>
+      </section>
+    </main>
+
+    <p id="hint">Keyboard: <kbd>Space</kbd> play/pause · <kbd>→</kbd> next · <kbd>←</kbd> previous ·
+      <kbd>↑</kbd>/<kbd>↓</kbd> volume</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
